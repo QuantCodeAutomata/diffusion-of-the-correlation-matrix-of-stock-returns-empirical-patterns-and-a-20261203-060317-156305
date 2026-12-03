@@ -132,14 +132,19 @@ def build_factor_weights(
     raw["rate_10y"] = _rolling_beta(returns, rate_proxy_returns, beta_window)
 
     # Fundamental-accounting factors are not available (see module docstring):
-    # proxied by distinct realised-volatility- and trend-based style signals.
+    # proxied by distinct realised-volatility-, reversal- and turnover-based
+    # style signals computed at windows that differ across factors so that no
+    # two proxies are an exact affine (sign-flip or rescaling) duplicate of
+    # another factor, which would make the corresponding factor-portfolio
+    # returns collinear and artificially lower the rank of C_p(t).
     realised_vol = returns.rolling(beta_window).std()
     raw["leverage"] = realised_vol  # higher realised volatility as a leverage proxy
-    long_term_reversal = -returns.rolling(2 * momentum_window).sum().shift(reversal_window)
-    raw["book_to_price"] = long_term_reversal       # classic value proxy: long-horizon past return
-    raw["cash_to_price"] = long_term_reversal.rolling(5).mean()
-    raw["sales_to_price"] = -raw["volume_to_cap"]    # proxy: inverse turnover
-    raw["price_to_earnings"] = -long_term_reversal   # growth/value complement
+    raw["book_to_price"] = -returns.rolling(120).sum().shift(reversal_window)   # long-horizon reversal, 120d
+    raw["cash_to_price"] = -returns.rolling(180).sum().shift(reversal_window)   # long-horizon reversal, 180d
+    raw["price_to_earnings"] = -returns.rolling(20).sum().shift(reversal_window)  # medium-horizon reversal, 20d
+    raw["sales_to_price"] = (
+        daily_dollar_volume.rolling(20).mean() / market_cap.rolling(20).mean().replace(0.0, np.nan)
+    )  # smoothed turnover, distinct window from the instantaneous volume_to_cap
     momentum_change = raw["momentum"] - raw["momentum"].shift(momentum_window)
     raw["earnings_growth"] = momentum_change         # acceleration of trend as an earnings-growth proxy
 

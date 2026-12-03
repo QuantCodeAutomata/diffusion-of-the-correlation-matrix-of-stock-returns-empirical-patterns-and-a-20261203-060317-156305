@@ -50,7 +50,7 @@ BARS_PER_DAY = 72                     # average number of five-minute returns pe
 # 2*momentum_window + momentum_window + shift ~= 185 trading days) and the
 # EMA filter (alpha_C^-1 = 5 days) are fully converged before the first
 # reported date; not specified in the paper (paper App. B, Eqs. 12-16).
-WARMUP_CALENDAR_DAYS = 260
+WARMUP_CALENDAR_DAYS = 300
 
 # ---------------------------------------------------------------------------
 # Diffusion patterns (paper Sec. 2.2)
