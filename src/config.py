@@ -17,7 +17,7 @@ UNIVERSE_SIZE_PAPER = 500            # number of stocks in the paper (Sec. 2.1)
 
 # Executed (reduced) configuration: five-minute bars for 500 stocks over six
 # years cannot be downloaded and processed within the replication's time
-# budget (see results/RESULTS.md, "Deviations from the paper" for the
+# limit (see results/RESULTS.md, "Deviations from the paper" for the
 # measured download rate). The executed run keeps the full EMA/eigenvalue
 # methodology and shortens only the universe size and the sample length.
 UNIVERSE_SIZE_RUN = 40                # stocks actually downloaded and processed
@@ -84,7 +84,7 @@ ALT_MODELS_PATH_DAYS = 50              # length of each path in days (= MAX_LAG_
 # step (not a methodology parameter of the paper, which does not specify a
 # calibration sample size): fewer paths per root-finder evaluation keep
 # calibration of the slowest model (Wright-Fisher) within the replication's
-# time budget while the brentq bisection still converges to a stable root.
+# time limit while the brentq bisection still converges to a stable root.
 ALT_MODELS_N_CALIB_PATHS = 100
 ALT_MODELS_CALIB_MAXITER = 40
 

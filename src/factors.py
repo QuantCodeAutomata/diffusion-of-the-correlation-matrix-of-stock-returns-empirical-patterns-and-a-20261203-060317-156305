@@ -3,8 +3,8 @@
 The paper (Sec. 2.1) uses the "same data and the same factors as Valeyre
 et al. (2019)": 23 market-neutral factors built with the maximum-variance
 formula of Valeyre et al. (2019), Eqs. (43) and (54) with nu = 1. That
-formula is not reproduced in this paper and could not be retrieved; the
-factor weights are therefore constructed here with a documented, simplified
+formula is not reproduced in this paper; the factor weights are therefore
+constructed here with a documented, simplified
 cross-sectional neutralisation (see ``neutralize_and_scale``), which is an
 interpretation, not a transcription of the original formula.
 
