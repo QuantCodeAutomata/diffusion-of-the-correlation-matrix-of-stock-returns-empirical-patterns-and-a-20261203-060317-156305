@@ -1,0 +1,15 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+.env
+*.parquet
+*.feather
+*.arrow
+*.pkl
+*.npy
+*.npz
+*.h5
+*.html
+data/cache/
+.ipynb_checkpoints/
+*.egg-info/
