@@ -16,9 +16,16 @@ import numpy as np
 
 
 def corr_cov(matrix: np.ndarray) -> np.ndarray:
-    """CorrCov(M)_ij = M_ij / sqrt(M_ii M_jj) (paper Eq. 4)."""
-    diag = np.diag(matrix)
-    diag = np.where(diag <= 0, np.nan, diag)
+    """CorrCov(M)_ij = M_ij / sqrt(M_ii M_jj) (paper Eq. 4).
+
+    ``matrix`` is ``O^T(t) C_p(t+tau) O(t)``, a similarity transform of the
+    positive semi-definite matrix ``C_p(t+tau)`` by the orthogonal matrix
+    ``O(t)``, so its diagonal is mathematically non-negative. Floating-point
+    rounding can still produce diagonal entries of order 1e-12 or smaller
+    that are negative; clip them to a small positive floor rather than
+    propagating NaN into the eigenvalue decomposition.
+    """
+    diag = np.clip(np.diag(matrix), 1e-12, None)
     norm = np.sqrt(np.outer(diag, diag))
     return matrix / norm
 

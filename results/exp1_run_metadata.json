@@ -1,0 +1,9 @@
+{
+  "n_days": 251,
+  "n_factors": 21,
+  "n_tickers": 40,
+  "dropped_factors": [
+    "sector_utilities",
+    "sector_real_estate"
+  ]
+}

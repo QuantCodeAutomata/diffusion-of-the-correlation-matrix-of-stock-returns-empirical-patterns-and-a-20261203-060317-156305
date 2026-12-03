@@ -80,6 +80,14 @@ ALT_MODELS_N_PATHS_PAPER = 2000        # number of independent paths per model (
 ALT_MODELS_N_PATHS_RUN = 2000          # executed number of paths (cheap to simulate at full size)
 ALT_MODELS_PATH_DAYS = 50              # length of each path in days (= MAX_LAG_DAYS, paper Sec. 4)
 
+# Monte Carlo sample size used only inside the sigma/theta/epsilon root-finding
+# step (not a methodology parameter of the paper, which does not specify a
+# calibration sample size): fewer paths per root-finder evaluation keep
+# calibration of the slowest model (Wright-Fisher) within the replication's
+# time budget while the brentq bisection still converges to a stable root.
+ALT_MODELS_N_CALIB_PATHS = 100
+ALT_MODELS_CALIB_MAXITER = 40
+
 # Unconditional eigenvalues Omega_0 of C_p0 (K=23), used as the common starting
 # point of every alternative model (paper Table 1 / Sec. 4, reported values)
 OMEGA_0 = [
