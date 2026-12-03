@@ -1,0 +1,18 @@
+{
+  "models": [
+    "wishart",
+    "wright_fisher",
+    "gram_schmidt",
+    "kac",
+    "sde_rotations"
+  ],
+  "n_paths": 2000,
+  "path_days": 50,
+  "calibrated_params": {
+    "wishart": 0.07228740143390867,
+    "wright_fisher": 0.0012632303032447509,
+    "gram_schmidt": 0.01955902475811964,
+    "kac": 0.10946250683380135,
+    "sde_rotations": 0.028220021803562506
+  }
+}

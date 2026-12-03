@@ -1,0 +1,6 @@
+model,mean_rank,expected_mean_rank
+gram_schmidt,2.5714285714285716,2.8
+sde_rotations,2.619047619047619,3.1
+kac,2.7142857142857144,4.1
+wishart,3.2857142857142856,4.5
+wright_fisher,3.8095238095238093,5.3
